@@ -1,0 +1,9 @@
+# Ajustes locales del tema moka
+[General]
+Font="JetBrainsMono Nerd Font"
+FontSize=10
+ClockEnabled="true"
+CustomBackground="true"
+Background="backgrounds/wall.jpg"
+LoginBackground="true"
+UserIcon="false"

@@ -1,0 +1,292 @@
+// Waybar — Catppuccin Mocha (minimal)
+// Two bars: smaller one on the laptop (scale 1.5), regular one on other monitors.
+[
+    {
+        "layer": "top",
+        "position": "top",
+        "spacing": 4,
+        "modules-left": [
+            "custom/arch",
+            "hyprland/workspaces"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "modules-right": [
+            "network",
+            "pulseaudio",
+            "bluetooth",
+            "battery",
+            "power-profiles-daemon",
+            "custom/gpu",
+            "custom/power"
+        ],
+        "output": "eDP-1",
+        "name": "laptop",
+        "height": 28,
+        "custom/arch": {
+            "format": "",
+            "tooltip-format": "Applications",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/apps.xml",
+            "menu-actions": {
+                "search": "env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json hyprlauncher",
+                "browser": "brave-origin",
+                "terminal": "ghostty",
+                "files": "dolphin",
+                "music": "spotify-launcher",
+                "timeshift": "timeshift-launcher",
+                "audio": "pavucontrol",
+                "bluetooth": "blueman-manager",
+                "network": "nm-connection-editor"
+            }
+        },
+        "hyprland/workspaces": {
+            "format": "{id}",
+            "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+            "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+        },
+        "clock": {
+            "format": "{:%H:%M}",
+            "tooltip-format": "{:%A, %B %d %Y}",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/calendar.xml",
+            "menu-actions": {}
+        },
+        "network": {
+            "format-wifi": "{icon}",
+            "format-icons": [
+                "󰤯",
+                "󰤟",
+                "󰤢",
+                "󰤥",
+                "󰤨"
+            ],
+            "format-ethernet": "󰈀",
+            "format-disconnected": "󰤮",
+            "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+            "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+            "tooltip-format-disconnected": "Disconnected",
+            "on-click": "ghostty -e nmtui"
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": "󰝟",
+            "format-icons": {
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "scroll-step": 5,
+            "on-click": "pavucontrol",
+            "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "tooltip-format": "{desc}"
+        },
+        "bluetooth": {
+            "format": "󰂯",
+            "format-connected": "󰂱",
+            "format-off": "󰂲",
+            "format-disabled": "󰂲",
+            "tooltip-format": "Bluetooth: {status}",
+            "tooltip-format-connected": "{device_enumerate}",
+            "tooltip-format-enumerate-connected": "{device_alias}",
+            "on-click": "blueman-manager"
+        },
+        "battery": {
+            "states": {
+                "warning": 30,
+                "critical": 15
+            },
+            "format": "{icon} {capacity}%",
+            "format-charging": "󰂄 {capacity}%",
+            "format-plugged": "󰚥 {capacity}%",
+            "format-icons": [
+                "󰁺",
+                "󰁻",
+                "󰁼",
+                "󰁽",
+                "󰁾",
+                "󰁿",
+                "󰂀",
+                "󰂁",
+                "󰂂",
+                "󰁹"
+            ],
+            "tooltip-format": "{timeTo}\nHealth: {health}%"
+        },
+        "power-profiles-daemon": {
+            "format": "{icon}",
+            "tooltip-format": "Power profile: {profile}\n(click to switch)",
+            "format-icons": {
+                "default": "󰾅",
+                "performance": "󰓅",
+                "balanced": "󰾅",
+                "power-saver": "󰌪"
+            }
+        },
+        "custom/gpu": {
+            "exec": "~/.config/waybar/scripts/gpu.sh",
+            "return-type": "json",
+            "interval": 5
+        },
+        "custom/power": {
+            "format": "",
+            "tooltip-format": "Power",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/power.xml",
+            "menu-actions": {
+                "lock": "loginctl lock-session",
+                "suspend": "systemctl suspend",
+                "logout": "uwsm stop",
+                "reboot": "systemctl reboot",
+                "shutdown": "systemctl poweroff"
+            }
+        }
+    },
+    {
+        "layer": "top",
+        "position": "top",
+        "spacing": 4,
+        "modules-left": [
+            "custom/arch",
+            "hyprland/workspaces"
+        ],
+        "modules-center": [
+            "clock"
+        ],
+        "modules-right": [
+            "network",
+            "pulseaudio",
+            "bluetooth",
+            "battery",
+            "power-profiles-daemon",
+            "custom/gpu",
+            "custom/power"
+        ],
+        "output": "!eDP-1",
+        "name": "external",
+        "height": 34,
+        "custom/arch": {
+            "format": "",
+            "tooltip-format": "Applications",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/apps.xml",
+            "menu-actions": {
+                "search": "env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json hyprlauncher",
+                "browser": "brave-origin",
+                "terminal": "ghostty",
+                "files": "dolphin",
+                "music": "spotify-launcher",
+                "timeshift": "timeshift-launcher",
+                "audio": "pavucontrol",
+                "bluetooth": "blueman-manager",
+                "network": "nm-connection-editor"
+            }
+        },
+        "hyprland/workspaces": {
+            "format": "{id}",
+            "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+            "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+        },
+        "clock": {
+            "format": "{:%H:%M}",
+            "tooltip-format": "{:%A, %B %d %Y}",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/calendar.xml",
+            "menu-actions": {}
+        },
+        "network": {
+            "format-wifi": "{icon}",
+            "format-icons": [
+                "󰤯",
+                "󰤟",
+                "󰤢",
+                "󰤥",
+                "󰤨"
+            ],
+            "format-ethernet": "󰈀",
+            "format-disconnected": "󰤮",
+            "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+            "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+            "tooltip-format-disconnected": "Disconnected",
+            "on-click": "ghostty -e nmtui"
+        },
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-muted": "󰝟",
+            "format-icons": {
+                "default": [
+                    "",
+                    "",
+                    ""
+                ]
+            },
+            "scroll-step": 5,
+            "on-click": "pavucontrol",
+            "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "tooltip-format": "{desc}"
+        },
+        "bluetooth": {
+            "format": "󰂯",
+            "format-connected": "󰂱",
+            "format-off": "󰂲",
+            "format-disabled": "󰂲",
+            "tooltip-format": "Bluetooth: {status}",
+            "tooltip-format-connected": "{device_enumerate}",
+            "tooltip-format-enumerate-connected": "{device_alias}",
+            "on-click": "blueman-manager"
+        },
+        "battery": {
+            "states": {
+                "warning": 30,
+                "critical": 15
+            },
+            "format": "{icon} {capacity}%",
+            "format-charging": "󰂄 {capacity}%",
+            "format-plugged": "󰚥 {capacity}%",
+            "format-icons": [
+                "󰁺",
+                "󰁻",
+                "󰁼",
+                "󰁽",
+                "󰁾",
+                "󰁿",
+                "󰂀",
+                "󰂁",
+                "󰂂",
+                "󰁹"
+            ],
+            "tooltip-format": "{timeTo}\nHealth: {health}%"
+        },
+        "power-profiles-daemon": {
+            "format": "{icon}",
+            "tooltip-format": "Power profile: {profile}\n(click to switch)",
+            "format-icons": {
+                "default": "󰾅",
+                "performance": "󰓅",
+                "balanced": "󰾅",
+                "power-saver": "󰌪"
+            }
+        },
+        "custom/gpu": {
+            "exec": "~/.config/waybar/scripts/gpu.sh",
+            "return-type": "json",
+            "interval": 5
+        },
+        "custom/power": {
+            "format": "",
+            "tooltip-format": "Power",
+            "menu": "on-click",
+            "menu-file": "~/.config/waybar/menus/power.xml",
+            "menu-actions": {
+                "lock": "loginctl lock-session",
+                "suspend": "systemctl suspend",
+                "logout": "uwsm stop",
+                "reboot": "systemctl reboot",
+                "shutdown": "systemctl poweroff"
+            }
+        }
+    }
+]

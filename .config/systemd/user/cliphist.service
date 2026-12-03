@@ -1,0 +1,15 @@
+# Historial del portapapeles (basado en /usr/share/doc/uwsm/example-units/cliphist.service)
+[Unit]
+Description=Clipboard history manager for wayland (cliphist)
+Documentation=https://github.com/sentriz/cliphist
+After=graphical-session.target
+
+[Service]
+Type=exec
+ExecCondition=/lib/systemd/systemd-xdg-autostart-condition "wlroots:sway:Wayfire:labwc:Hyprland" ""
+ExecStart=wl-paste --watch cliphist -max-items 50 store
+Restart=on-failure
+Slice=app-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

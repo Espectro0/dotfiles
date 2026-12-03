@@ -1,0 +1,5 @@
+brave-origin-bin
+catppuccin-sddm-theme-mocha
+timeshift-autosnap
+yay
+yay-debug

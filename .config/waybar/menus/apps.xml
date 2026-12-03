@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child><object class="GtkMenuItem" id="search"><property name="label">󰍉  Search apps…</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep1"/></child>
+    <child><object class="GtkMenuItem" id="browser"><property name="label">󰖟  Brave</property></object></child>
+    <child><object class="GtkMenuItem" id="terminal"><property name="label">  Terminal</property></object></child>
+    <child><object class="GtkMenuItem" id="files"><property name="label">󰉋  Files</property></object></child>
+    <child><object class="GtkMenuItem" id="music"><property name="label">󰓇  Spotify</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep6"/></child>
+    <child><object class="GtkMenuItem" id="timeshift"><property name="label">󰰆  Timeshift</property></object></child>
+    <child><object class="GtkMenuItem" id="audio"><property name="label">󰕾  Audio</property></object></child>
+    <child><object class="GtkMenuItem" id="bluetooth"><property name="label">󰂯  Bluetooth</property></object></child>
+    <child><object class="GtkMenuItem" id="network"><property name="label">󰤨  Network</property></object></child>
+  </object>
+</interface>

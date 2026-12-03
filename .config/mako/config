@@ -1,0 +1,28 @@
+# mako — Catppuccin Mocha, mauve accent   (man 5 mako)
+font=JetBrainsMono Nerd Font 9
+background-color=#1e1e2e
+text-color=#cdd6f4
+border-color=#cba6f7
+progress-color=over #313244
+
+anchor=top-right
+layer=overlay
+outer-margin=6,6,0,0
+margin=5
+padding=7,10
+width=270
+border-size=2
+border-radius=8
+max-icon-size=28
+icon-border-radius=6
+max-visible=5
+default-timeout=5000
+format=<b>%s</b>\n%b
+
+[urgency=low]
+border-color=#45475a
+text-color=#a6adc8
+
+[urgency=high]
+border-color=#fab387
+default-timeout=0

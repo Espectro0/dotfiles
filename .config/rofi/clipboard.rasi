@@ -1,0 +1,31 @@
+/* Catppuccin Mocha (mauve) — selector del portapapeles */
+* {
+    base: #1e1e2e; mantle: #181825; crust: #11111b; surface0: #313244; surface1: #45475a;
+    text: #cdd6f4; subtext: #a6adc8; mauve: #cba6f7;
+    background-color: transparent;
+    text-color: @text;
+    font: "JetBrainsMono Nerd Font 10";
+}
+window {
+    width: 480px;
+    background-color: @base;
+    border: 2px;
+    border-color: @mauve;
+    border-radius: 10px;
+    padding: 10px;
+}
+mainbox { spacing: 8px; children: [ inputbar, listview ]; }
+inputbar {
+    background-color: @mantle;
+    border-radius: 6px;
+    padding: 6px 10px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @mauve; }
+entry { placeholder: "Search clipboard"; placeholder-color: @subtext; }
+listview { lines: 8; scrollbar: false; spacing: 4px; fixed-height: false; }
+element { padding: 6px 8px; border-radius: 6px; spacing: 10px; }
+element selected.normal { background-color: @surface0; text-color: @mauve; }
+element-icon { size: 64px; }
+element-text { vertical-align: 0.5; text-color: inherit; }
