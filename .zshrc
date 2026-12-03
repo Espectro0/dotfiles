@@ -109,3 +109,10 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # dotfiles (repo bare en ~/.dotfiles)
 alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+
+# Nvim that main editor
+
+export EDITOR=nvim
+export VISUAL=nvim
+alias vim=nvim
+
