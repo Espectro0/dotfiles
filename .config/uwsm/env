@@ -1,3 +1,3 @@
-# Variables de la sesión gráfica (las lee uwsm al iniciar sesión)
-# Apps Qt (Dolphin, etc.) con el tema de qt6ct: Catppuccin Mocha
+# Graphical session variables (read by uwsm at login)
+# Qt apps (Dolphin, etc.) themed through qt6ct: Catppuccin Mocha
 export QT_QPA_PLATFORMTHEME=qt6ct

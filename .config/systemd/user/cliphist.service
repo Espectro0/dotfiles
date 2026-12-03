@@ -1,4 +1,4 @@
-# Historial del portapapeles (basado en /usr/share/doc/uwsm/example-units/cliphist.service)
+# Clipboard history (based on /usr/share/doc/uwsm/example-units/cliphist.service)
 [Unit]
 Description=Clipboard history manager for wayland (cliphist)
 Documentation=https://github.com/sentriz/cliphist

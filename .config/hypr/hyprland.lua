@@ -22,7 +22,7 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
--- Pantalla de la laptop (Intel)
+-- Laptop panel (Intel)
 hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1080@165",
@@ -30,8 +30,8 @@ hl.monitor({
     scale    = 1.25,
 })
 
--- Monitor externo por HDMI (Nvidia), a la derecha.
--- x = 1536 porque la laptop mide 1920/1.25 = 1536 px lógicos de ancho.
+-- External HDMI monitor (wired to the Nvidia GPU), on the right.
+-- x = 1536 because the laptop is 1920/1.25 = 1536 logical px wide.
 hl.monitor({
     output   = "HDMI-A-2",
     mode     = "1920x1080@60",
@@ -39,7 +39,7 @@ hl.monitor({
     scale    = 1,
 })
 
--- Cualquier otro monitor: automático
+-- Any other monitor: automatic
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -47,10 +47,10 @@ hl.monitor({
     scale    = "auto",
 })
 
--- Al desconectar un monitor, sus escritorios pasan a la laptop pero quedan
--- dibujados encima del escritorio activo. Medio segundo después se pasa por
--- cada escritorio y se vuelve al que estaba activo, para que Hyprland oculte
--- bien los demás. (https://wiki.hypr.land/configuring/core/advanced-configuration/events/)
+-- When a monitor is unplugged its workspaces move to the laptop but stay
+-- drawn on top of the active one. Half a second later, cycle through every
+-- workspace and return to the active one so Hyprland hides the others
+-- properly. (https://wiki.hypr.land/configuring/core/advanced-configuration/events/)
 hl.on("monitor.removed", function(_)
     hl.timer(function()
         local current = hl.get_active_workspace()
@@ -72,7 +72,7 @@ end)
 -- Set programs that you use
 local terminal = "ghostty"
 local fileManager = "dolphin"
--- hyprlauncher solo en la Intel (no cargar el driver EGL de Nvidia)
+-- Run hyprlauncher on the Intel iGPU only (don't load Nvidia's EGL driver)
 local menu = "env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json hyprlauncher"
 
 
@@ -92,8 +92,8 @@ local menu = "env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/5
 -- end)
 
 
--- Waybar, hyprpaper, hypridle y el agente polkit arrancan como servicios
--- de usuario de systemd (uwsm); nm-applet y blueman vía XDG autostart.
+-- Waybar, hyprpaper, hypridle and the polkit agent start as systemd user
+-- services (uwsm); nm-applet and blueman via XDG autostart.
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -263,7 +263,7 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         disable_splash_rendering = true,
-        background_color        = 0xff1e1e2e, -- base (se ve si no hay fondo)
+        background_color        = 0xff1e1e2e, -- base (shown when there is no wallpaper)
     },
 })
 
@@ -331,10 +331,10 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))  -- bloquear (hypridle lanza hyprlock)
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss -a"))       -- cerrar todas las notificaciones
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh"))  -- historial del portapapeles
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))  -- captura de región al portapapeles
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))  -- lock (hypridle runs hyprlock)
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss -a"))       -- dismiss all notifications
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh"))  -- clipboard history
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))  -- region screenshot to clipboard
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

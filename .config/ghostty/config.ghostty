@@ -51,9 +51,9 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
-# Tamaño de letra (por defecto 12)
+# Font size (default 12)
 font-size = 8
 
-# Tema
+# Theme
 theme = Catppuccin Mocha
 background-opacity = 0.92

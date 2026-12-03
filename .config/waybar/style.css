@@ -27,7 +27,7 @@ window#waybar {
     color: @text;
 }
 
-/* Laptop (scale 1.5): smaller text and icons */
+/* Laptop (scale 1.25): smaller text and icons */
 window#waybar.laptop * { font-size: 10px; }
 window#waybar.laptop #custom-arch { font-size: 14px; }
 

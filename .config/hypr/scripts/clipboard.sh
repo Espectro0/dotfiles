@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Historial del portapapeles con miniaturas (cliphist + rofi).
-# Las imágenes se decodifican a ~/.cache/cliphist/thumbs y rofi las muestra como ícono
-# (sintaxis "texto\0icon\x1f/ruta", ver rofi-dmenu(5) y rofi-thumbnails(5)).
+# Clipboard history with image thumbnails (cliphist + rofi).
+# Images are decoded to ~/.cache/cliphist/thumbs and rofi shows them as icons
+# (syntax "texto\0icon\x1f/ruta", see rofi-dmenu(5) and rofi-thumbnails(5)).
 thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/thumbs"
 mkdir -p "$thumbs"
 
@@ -18,7 +18,7 @@ entries() {
     done < <(cliphist list)
 }
 
-# Borra miniaturas de entradas que ya no están en el historial
+# Remove thumbnails of entries no longer in the history
 for f in "$thumbs"/*; do
     [ -e "$f" ] || continue
     id=$(basename "${f%.*}")

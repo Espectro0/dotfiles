@@ -1,5 +1,5 @@
 // Waybar — Catppuccin Mocha (minimal)
-// Two bars: smaller one on the laptop (scale 1.5), regular one on other monitors.
+// Two bars: smaller one on the laptop (scale 1.25), regular one on other monitors.
 [
     {
         "layer": "top",

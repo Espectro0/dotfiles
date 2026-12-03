@@ -1,4 +1,4 @@
-# Ajustes locales del tema moka
+# Local overrides for the moka theme
 [General]
 Font="JetBrainsMono Nerd Font"
 FontSize=10
