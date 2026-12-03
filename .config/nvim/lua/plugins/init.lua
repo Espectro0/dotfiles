@@ -16,11 +16,23 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = {
       ensure_installed = {
-        "lua", "luadoc", "printf", "vim", "vimdoc",
+        "lua",
+        "luadoc",
+        "printf",
+        "vim",
+        "vimdoc",
         "python",
-        "go", "gomod", "gosum", "gowork",
+        "go",
+        "gomod",
+        "gosum",
+        "gowork",
         "java",
-        "bash", "json", "yaml", "toml", "markdown", "markdown_inline",
+        "bash",
+        "json",
+        "yaml",
+        "toml",
+        "markdown",
+        "markdown_inline",
       },
     },
   },
@@ -67,8 +79,20 @@ return {
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = {},
     keys = {
-      { "]t", function() require("todo-comments").jump_next() end, desc = "Siguiente TODO" },
-      { "[t", function() require("todo-comments").jump_prev() end, desc = "TODO anterior" },
+      {
+        "]t",
+        function()
+          require("todo-comments").jump_next()
+        end,
+        desc = "Siguiente TODO",
+      },
+      {
+        "[t",
+        function()
+          require("todo-comments").jump_prev()
+        end,
+        desc = "TODO anterior",
+      },
       { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Buscar TODOs (Telescope)" },
       { "<leader>tT", "<cmd>Trouble todo toggle<cr>", desc = "Trouble TODOs" },
     },
@@ -95,10 +119,41 @@ return {
     event = "BufReadPre",
     opts = {},
     keys = {
-      { "<leader>qs", function() require("persistence").load() end, desc = "Restaurar sesión de esta carpeta" },
-      { "<leader>qS", function() require("persistence").select() end, desc = "Elegir sesión" },
-      { "<leader>ql", function() require("persistence").load({ last = true }) end, desc = "Restaurar última sesión" },
-      { "<leader>qd", function() require("persistence").stop() end, desc = "No guardar esta sesión" },
+      {
+        "<leader>qs",
+        function()
+          require("persistence").load()
+        end,
+        desc = "Restaurar sesión de esta carpeta",
+      },
+      {
+        "<leader>qS",
+        function()
+          require("persistence").select()
+        end,
+        desc = "Elegir sesión",
+      },
+      {
+        "<leader>ql",
+        function()
+          require("persistence").load { last = true }
+        end,
+        desc = "Restaurar última sesión",
+      },
+      {
+        "<leader>qd",
+        function()
+          require("persistence").stop()
+        end,
+        desc = "No guardar esta sesión",
+      },
     },
+  },
+  -- ── Discord ──────────────────────────────────────────
+  {
+    "vyfor/cord.nvim",
+    build = ":Cord update",
+    event = "VeryLazy",
+    opts = {},
   },
 }
