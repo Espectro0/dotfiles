@@ -18,8 +18,12 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 | Role | Program | Config |
 |---|---|---|
 | Compositor | [Hyprland](https://hypr.land) (Lua config, launched via uwsm) | `.config/hypr/hyprland.lua` |
-| Bar | Waybar (Arch menu, workspaces, clock + calendar, wifi, audio, bluetooth, battery, power profile, NVIDIA status, power menu) | `.config/waybar/` |
-| Launcher | hyprlauncher | `.config/hypr/hyprtoolkit.conf` |
+| Bar | Waybar in "pills": workspaces · CPU/temp/RAM/SSD · now playing + clock · wifi/bluetooth/audio/battery · recorder/caffeine/power profile/NVIDIA · power. Every module opens a rofi panel (see below) | `.config/waybar/` |
+| Panels | rofi, frosted Catppuccin panels driven by shell scripts | `.config/rofi/panel.rasi`, `.config/waybar/scripts/menus/` |
+| Launcher | rofi (image on the left, search + apps on the right) | `.config/rofi/launcher.rasi` |
+| Desktop widgets | [Quickshell](https://quickshell.org): big clock, weather, month calendar, GitHub activity (frosted cards on the wallpaper layer) | `.config/quickshell/` |
+| System monitor | glances in a floating, blurred Ghostty window (incl. NVIDIA GPU) | `.config/glances/` |
+| Screen recorder | wf-recorder (full screen or region, optional system audio) | `.config/waybar/scripts/record.sh` |
 | Terminal | Ghostty (slightly translucent, blurred by Hyprland) | `.config/ghostty/` |
 | Notifications | mako | `.config/mako/config` |
 | Wallpaper | hyprpaper | `.config/hypr/hyprpaper.conf` |
@@ -39,7 +43,8 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 | Keys | Action |
 |---|---|
 | `SUPER + Q` | Terminal (Ghostty) |
-| `SUPER + R` | Launcher |
+| `SUPER + R` | Launcher (press again to close) |
+| `SUPER + SHIFT + R` | Start / stop screen recording |
 | `SUPER + E` | File manager (Dolphin) |
 | `SUPER + C` | Close window |
 | `SUPER + V` | Toggle floating |
@@ -50,6 +55,39 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 | `SUPER + S` | Scratchpad workspace |
 | `SUPER + 1…0` / `SUPER + SHIFT + 1…0` | Go to / move window to workspace |
 | `SUPER + M` | Exit Hyprland |
+
+## Bar panels
+
+Clicking a bar module opens a rofi panel (`.config/waybar/scripts/menus/*.sh`, shared helpers in `lib.sh`):
+
+| Module | Panel |
+|---|---|
+| CPU / temp / RAM / SSD | Usage bars, temperatures, swap, load, uptime, top processes, open glances |
+| Now playing | Album art, progress, shuffle / previous / play-pause / next / repeat (any MPRIS player). Scroll = next/previous, right click = play/pause |
+| Wi-Fi | SSID, signal, band, local + public IP, gateway, DNS, signal sparkline, speed test, 24 h history, network picker |
+| Bluetooth | Devices with battery, connect / disconnect / pair, scan, forget, power |
+| Audio | Output + mic volume, mute, choose output / input device, mixer |
+| Battery | Charge, time left, power draw, health, cycles, power profile |
+| NVIDIA | State, temperature, usage, VRAM, power, monitors and apps keeping it awake (never wakes the dGPU) |
+| Record | Full screen / region, with or without system audio → `~/Videos/Recordings` |
+| Power | Lock, sleep, log out, reboot, shut down |
+
+Data kept by the Wi-Fi panel (signal log every minute, speed tests) lives in `~/.local/share/netstats/`.
+The speed test uses Cloudflare's endpoints with `curl` (no extra packages).
+
+## Desktop widgets (Quickshell)
+
+`.config/quickshell/shell.qml`, started by the user service `desktop-widgets.service`.
+Clock top-center, weather top-left, calendar top-right, GitHub bottom-left; on every monitor,
+below windows and click-through. Hyprland blurs the cards (layer rule `desktop-widgets`).
+
+Setup on a new machine:
+
+- **Weather** (`scripts/weather.py`, [Open-Meteo](https://open-meteo.com), no API key): the location is detected
+  from your IP. To pin a city, set `CITY = "Your City"` at the top of the script.
+- **GitHub** (`scripts/github.py`) reads your own account through the GitHub CLI, so log in once:
+  `gh auth login`. Without it the widget stays hidden.
+- Restart after editing: `systemctl --user restart desktop-widgets`.
 
 ## Hybrid graphics notes
 
@@ -66,6 +104,13 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 The wallpaper is **not included** (it isn't mine to redistribute).
 Put your own image at `~/Pictures/wallpapers/` and update the path in
 `hyprpaper.conf`, `hyprlock.conf`, and the SDDM theme's `theme.conf.user` (`backgrounds/wall.jpg`).
+
+The launcher's side image is a square crop of the wallpaper kept in `~/.cache/rofi/launcher.jpg`:
+
+```sh
+mkdir -p ~/.cache/rofi
+magick ~/Pictures/wallpapers/your-wallpaper.jpg -gravity center -crop 1:1 +repage -resize 600x600 ~/.cache/rofi/launcher.jpg
+```
 
 ## Layout of this repo
 
@@ -90,6 +135,10 @@ alias dot='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 dot checkout              # if it complains about existing files, move them away and retry
 dot config status.showUntrackedFiles no
 sudo pacman -S --needed - < ~/.config/system/pkglist-repo.txt
+yay -S --needed - < ~/.config/system/pkglist-aur.txt
+systemctl --user daemon-reload
+systemctl --user enable --now waybar desktop-widgets   # bar + desktop widgets
+gh auth login                                          # for the GitHub widget
 ```
 
 Files under `.config/system/` must be copied to their real paths manually (with `sudo`) — review them first,
