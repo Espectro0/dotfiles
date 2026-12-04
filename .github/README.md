@@ -5,6 +5,12 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 
 ![Desktop](screenshots/1-desktop.png)
 
+## Showcase
+
+<sub>Launcher, bar panels (system, media, Wi-Fi, Bluetooth, audio, battery, GPU, recorder, power), Quickshell desktop widgets and glances.</sub>
+
+https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
+
 | Terminal + file manager | Clipboard history with image previews |
 |---|---|
 | ![Ghostty and Dolphin](screenshots/2-terminal-dolphin.png) | ![Clipboard picker](screenshots/3-clipboard.png) |
