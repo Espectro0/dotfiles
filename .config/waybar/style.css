@@ -1,4 +1,4 @@
-/* Waybar — Catppuccin Mocha, mauve accent */
+/* Waybar — Catppuccin Mocha, mauve accent, "pills" */
 @define-color base     #1e1e2e;
 @define-color mantle   #181825;
 @define-color crust    #11111b;
@@ -16,123 +16,124 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 13px;
+    font-size: 12px;
     min-height: 0;
     border: none;
     border-radius: 0;
 }
 
 window#waybar {
-    background: alpha(@base, 0.92);
+    background: transparent;
     color: @text;
 }
+tooltip {
+    background: alpha(@base, 0.95);
+    border: 1px solid alpha(@text, 0.12);
+    border-radius: 10px;
+}
 
-/* Laptop (scale 1.25): smaller text and icons */
-window#waybar.laptop * { font-size: 10px; }
-window#waybar.laptop #custom-arch { font-size: 14px; }
+/* ---------- Pills ---------- */
+#custom-arch, #workspaces, #stats, #clock, #connectivity,
+#network.speed, #extras, #custom-power {
+    background: alpha(@base, 0.82);
+    border: 1px solid alpha(@text, 0.08);
+    border-radius: 10px;
+    margin: 4px 3px;
+    padding: 0 4px;
+}
+#custom-arch  { margin-left: 8px; padding: 0 15px 0 9px; }
+#custom-power { margin-right: 8px; padding: 0 12px; }
+#clock        { padding: 0 14px; font-weight: bold; }
+#custom-media {
+    background: alpha(@base, 0.82);
+    border: 1px solid alpha(@text, 0.08);
+    border-radius: 10px;
+    margin: 4px 3px;
+    padding: 0 14px;
+    color: @text;
+}
+#custom-media.playing { color: @mauve; }
+#custom-media.paused  { color: @subtext0; }
+#network.speed { padding: 0 12px; color: @subtext0; }
 
-/* Popup menus (Arch, Clock, Power) — compact */
+/* Modules inside pills */
+#cpu, #temperature, #memory, #disk,
+#network, #bluetooth, #pulseaudio, #battery,
+#custom-record, #idle_inhibitor, #power-profiles-daemon, #custom-gpu {
+    padding: 0 8px;
+    margin: 3px 0;
+    border-radius: 7px;
+    color: @subtext0;
+}
+#cpu:hover, #temperature:hover, #memory:hover, #disk:hover,
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #battery:hover,
+#custom-record:hover, #idle_inhibitor:hover, #power-profiles-daemon:hover, #custom-gpu:hover {
+    background: alpha(@text, 0.08);
+}
+/* Single-module pills keep their own background on hover/click (just a bit lighter) */
+#custom-arch:hover, #clock:hover, #custom-power:hover, #network.speed:hover, #custom-media:hover {
+    background: alpha(@surface0, 0.92);
+}
+
+/* Popup menus (Arch, Clock) */
 menu {
     background: @base;
     border: 1px solid @surface1;
-    border-radius: 8px;
-    padding: 3px;
+    border-radius: 10px;
+    padding: 4px;
 }
-menu, menu * { font-size: 10px; }
-menuitem {
-    color: @text;
-    padding: 3px 8px;
-    border-radius: 5px;
-}
-menuitem:hover {
-    background: @surface0;
-    color: @mauve;
-}
-menu separator {
-    background: @surface1;
-    margin: 2px 4px;
-    min-height: 1px;
-}
+menuitem { color: @text; padding: 4px 10px; border-radius: 6px; }
+menuitem:hover { background: @surface0; color: @mauve; }
+menu separator { background: @surface1; margin: 2px 4px; min-height: 1px; }
 
 /* Calendar inside the clock menu */
 #calendar-item, #calendar-item:hover { background: transparent; padding: 2px; }
-calendar {
-    background: transparent;
-    color: @text;
-    padding: 2px;
-}
+calendar { background: transparent; color: @text; padding: 2px; }
 calendar.header { color: @mauve; font-weight: bold; border: none; }
 calendar.button { color: @subtext0; }
 calendar.button:hover { color: @mauve; }
 calendar.highlight { color: @yellow; font-weight: bold; }
 calendar:indeterminate { color: @overlay0; }
-calendar:selected {
-    background: @mauve;
-    color: @crust;
-    border-radius: 5px;
-}
+calendar:selected { background: @mauve; color: @crust; border-radius: 5px; }
 
-/* Module spacing */
-#custom-arch, #workspaces, #clock, #network, #pulseaudio, #bluetooth,
-#battery, #power-profiles-daemon, #custom-gpu, #custom-power {
-    margin: 4px 0;
-    padding: 0 10px;
-}
-
-/* Left */
-#custom-arch {
-    color: @mauve;
-    font-size: 16px;
-    margin-left: 6px;
-}
+/* ---------- Left ---------- */
+#custom-arch { color: @mauve; font-size: 15px; }
 #custom-arch:hover { color: @text; }
 
-#workspaces { padding: 0 2px; }
 #workspaces button {
     color: @overlay0;
     padding: 0 8px;
-    margin: 0 2px;
-    border-radius: 8px;
+    margin: 3px 1px;
+    border-radius: 7px;
     background: transparent;
 }
-#workspaces button:hover {
-    background: @surface0;
-    color: @text;
-    box-shadow: none;
-}
-#workspaces button.active {
-    background: @mauve;
-    color: @crust;
-}
+#workspaces button:hover { background: @surface0; color: @text; box-shadow: none; }
+#workspaces button.active { background: @mauve; color: @crust; }
 #workspaces button.urgent { color: @red; }
 
-/* Center */
-#clock { color: @text; font-weight: bold; }
+#temperature.critical { color: @red; }
 
-/* Right */
-#network, #pulseaudio, #bluetooth, #battery, #power-profiles-daemon, #custom-gpu {
-    color: @subtext0;
-}
+/* ---------- Right ---------- */
 #network.disconnected, #pulseaudio.muted, #bluetooth.off, #bluetooth.disabled { color: @overlay0; }
-#bluetooth.connected { color: @blue; }
+#bluetooth.on { background: alpha(@mauve, 0.18); color: @text; }
+#bluetooth.connected { background: alpha(@blue, 0.20); color: @text; }
 
 #battery.charging, #battery.plugged { color: @green; }
 #battery.warning:not(.charging)  { color: @yellow; }
 #battery.critical:not(.charging) { color: @red; }
 
+#custom-record.recording { background: alpha(@red, 0.85); color: @crust; font-weight: bold; }
+
+#idle_inhibitor.activated { color: @peach; }
 #power-profiles-daemon.performance { color: @peach; }
 #power-profiles-daemon.power-saver { color: @green; }
 
 #custom-gpu.off { color: @overlay0; }
 #custom-gpu.on  { color: @green; }
 
-/* Power button */
-#custom-power { color: @red; margin-right: 6px; }
+#custom-power { color: @red; }
 #custom-power:hover { color: @text; }
 
-/* Laptop: tighter vertical margins */
-window#waybar.laptop #custom-arch, window#waybar.laptop #workspaces, window#waybar.laptop #clock,
-window#waybar.laptop #network, window#waybar.laptop #pulseaudio, window#waybar.laptop #bluetooth,
-window#waybar.laptop #battery, window#waybar.laptop #power-profiles-daemon,
-window#waybar.laptop #custom-gpu, window#waybar.laptop #custom-power { margin: 3px 0; padding: 0 8px; }
-window#waybar.laptop #workspaces button { padding: 0 6px; }
+/* ---------- Laptop (eDP-1, scale 1): bigger text ---------- */
+window#waybar.laptop * { font-size: 13px; }
+window#waybar.laptop #custom-arch { font-size: 16px; }

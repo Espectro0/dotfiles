@@ -1,0 +1,81 @@
+/* App launcher — imagen a la izquierda, búsqueda + lista a la derecha.
+ * El blur lo pone Hyprland (layer rule "rofi" en hyprland.lua).
+ * Imagen: ~/.cache/rofi/launcher.jpg (recórtala de otro wallpaper si quieres). */
+
+configuration {
+    modi: "drun";
+    show-icons: true;
+    drun-display-format: "{name}";
+}
+
+* {
+    bg:        #1e1e2ea6;   /* fondo translúcido (a6 = ~65% opaco) */
+    bg-alt:    #ffffff12;   /* campo de búsqueda / selección */
+    border-c:  #ffffff1f;
+    text:      #e6e6e6;
+    subtext:   #9a9a9a;
+
+    background-color: transparent;
+    text-color: @text;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 720px;
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-c;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+mainbox {
+    orientation: horizontal;
+    spacing: 16px;
+    children: [ imagebox, listbox ];
+}
+
+imagebox {
+    expand: false;
+    width: 270px;
+    border-radius: 12px;
+    background-image: url("~/.cache/rofi/launcher.jpg", height);
+}
+
+listbox {
+    orientation: vertical;
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 10px;
+    padding: 10px 14px;
+    children: [ entry ];
+}
+
+entry {
+    placeholder: "Search…";
+    placeholder-color: @subtext;
+    cursor: text;
+}
+
+listview {
+    lines: 6;
+    columns: 1;
+    spacing: 6px;
+    scrollbar: false;
+    fixed-height: true;
+}
+
+element {
+    padding: 10px 12px;
+    spacing: 14px;
+    border-radius: 10px;
+}
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal { background-color: @bg-alt; }
+
+element-icon { size: 24px; }
+element-text { vertical-align: 0.5; text-color: inherit; }

@@ -1,5 +1,7 @@
 brave-origin-bin
 catppuccin-sddm-theme-mocha
+claude-desktop
+modrinth-app-bin
 timeshift-autosnap
 yay
 yay-debug

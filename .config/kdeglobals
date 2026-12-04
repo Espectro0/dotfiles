@@ -1,6 +1,8 @@
 # Catppuccin Mocha (mauve) for KDE/Qt apps (Dolphin…) outside Plasma
 [General]
 ColorScheme=CatppuccinMochaMauve
+TerminalApplication=ghostty
+TerminalService=com.mitchellh.ghostty.desktop
 
 [Icons]
 Theme=breeze-dark

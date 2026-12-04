@@ -1,0 +1,182 @@
+// Módulos compartidos por las dos barras (config.jsonc los incluye).
+// Los paneles (click) son scripts de rofi en ~/.config/waybar/scripts/menus/
+{
+    "modules-left": ["custom/arch", "hyprland/workspaces", "group/stats"],
+    "modules-center": ["custom/media", "clock"],
+    "modules-right": [
+        "group/connectivity",
+        "group/extras",
+        "custom/power",
+        "custom/wifilog"
+    ],
+
+    "group/stats":        { "orientation": "horizontal", "modules": ["cpu", "temperature", "memory", "disk"] },
+    "group/connectivity": { "orientation": "horizontal", "modules": ["network", "bluetooth", "pulseaudio", "battery"] },
+    "group/extras":       { "orientation": "horizontal", "modules": ["custom/record", "idle_inhibitor", "power-profiles-daemon", "custom/gpu"] },
+
+    "custom/arch": {
+        "format": "",
+        "tooltip-format": "Applications",
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/menus/apps.xml",
+        "menu-actions": {
+            "search": "rofi -show drun -theme ~/.config/rofi/launcher.rasi",
+            "browser": "brave-origin",
+            "terminal": "ghostty",
+            "files": "dolphin",
+            "timeshift": "timeshift-launcher",
+            "audio": "pavucontrol",
+            "bluetooth": "blueman-manager",
+            "network": "nm-connection-editor"
+        }
+    },
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+
+    // --- Sistema (click: panel con detalles) ---
+    "cpu": {
+        "format": "󰻠 {usage}%",
+        "interval": 3,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/system.sh"
+    },
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 85,
+        "format": "{icon} {temperatureC}°C",
+        "format-icons": ["󱃃", "󰔏", "󱃂"],
+        "interval": 5,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/system.sh"
+    },
+    "memory": {
+        "format": "󰍛 {percentage}%",
+        "interval": 5,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/system.sh"
+    },
+    "disk": {
+        "format": "󰋊 {percentage_used}%",
+        "path": "/",
+        "interval": 60,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/system.sh"
+    },
+
+    // Now playing (any MPRIS player: Spotify, browser…). Hidden when nothing plays.
+    "custom/media": {
+        "exec": "~/.config/waybar/scripts/media.sh",
+        "return-type": "json",
+        "restart-interval": 5,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/media.sh",
+        "on-click-right": "playerctl -p %any play-pause",
+        "on-scroll-up": "playerctl -p %any previous",
+        "on-scroll-down": "playerctl -p %any next"
+    },
+
+    "clock": {
+        "format": "{:%H:%M · %a %d %b}",
+        "tooltip-format": "{:%A, %B %d %Y}",
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/menus/calendar.xml",
+        "menu-actions": {}
+    },
+
+    // --- Conectividad ---
+    "network": {
+        "format-wifi": "{icon} {essid}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀 Ethernet",
+        "format-disconnected": "󰤮 Offline",
+        "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "~/.config/waybar/scripts/menus/wifi.sh"
+    },
+    "bluetooth": {
+        "format": "󰂯 On",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+        "format-off": "󰂲 Off",
+        "format-disabled": "󰂲 Off",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/waybar/scripts/menus/bluetooth.sh"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": { "default": ["", "", ""] },
+        "scroll-step": 5,
+        "on-click": "~/.config/waybar/scripts/menus/audio.sh",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
+    },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}",
+        "on-click": "~/.config/waybar/scripts/menus/battery.sh"
+    },
+
+    "network#speed": {
+        "format": "󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+        "format-disconnected": "",
+        "interval": 2,
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/menus/wifi.sh"
+    },
+
+    // --- Extras ---
+    "custom/record": {
+        "exec": "~/.config/waybar/scripts/record.sh status",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 8,
+        "on-click": "~/.config/waybar/scripts/record.sh toggle"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+        "tooltip-format-activated": "Caffeine: ON (no idle/lock/suspend)",
+        "tooltip-format-deactivated": "Caffeine: OFF"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\n(click to switch)",
+        "format-icons": {
+            "default": "󰾅",
+            "performance": "󰓅",
+            "balanced": "󰾅",
+            "power-saver": "󰌪"
+        }
+    },
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu.sh",
+        "return-type": "json",
+        "tooltip": false,
+        "interval": 5,
+        "on-click": "~/.config/waybar/scripts/menus/gpu.sh"
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip-format": "Power",
+        "on-click": "~/.config/waybar/scripts/menus/power.sh"
+    },
+
+    // Invisible: guarda la señal Wi-Fi cada minuto para el historial
+    "custom/wifilog": {
+        "exec": "~/.config/waybar/scripts/wifi-log.sh",
+        "interval": 60,
+        "tooltip": false
+    }
+}
