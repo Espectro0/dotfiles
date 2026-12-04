@@ -30,6 +30,7 @@ pick() {
     local IFS='|' i extra=()
     [ -n "${2:-}" ] && extra=(-mesg "$2")
     [ -n "${SEL:-}" ] && extra+=(-selected-row "$SEL")
+    [ -n "${MON:-}" ] && extra+=(-m "$MON")   # force a monitor (e.g. MON=eDP-1)
     local xo=-8; [[ $LOC == *west ]] && xo=8; [[ $LOC == north ]] && xo=0
     # THEME_EXTRA: optional rasi snippet a panel can add (e.g. an image box)
     i=$(printf '%s' "${ROWS[*]}" | rofi -dmenu -i -markup-rows -sep "|" -eh ${EH:-2} -format i -no-custom \
