@@ -23,7 +23,7 @@ inputbar {
     children: [ prompt, entry ];
 }
 prompt { text-color: @mauve; }
-entry { placeholder: "Search clipboard"; placeholder-color: @subtext; }
+entry { placeholder: "Search clipboard  ·  /clear to wipe"; placeholder-color: @subtext; }
 listview { lines: 8; scrollbar: false; spacing: 4px; fixed-height: false; }
 element { padding: 6px 8px; border-radius: 6px; spacing: 10px; }
 element selected.normal { background-color: @surface0; text-color: @mauve; }

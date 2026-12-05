@@ -27,4 +27,15 @@ done
 
 sel=$(entries | rofi -dmenu -show-icons -display-columns 2 -display-column-separator $'\t' \
         -p "󰅌" -theme "$HOME/.config/rofi/clipboard.rasi") || exit 0
-[ -n "$sel" ] && printf '%s\n' "$sel" | cliphist decode | wl-copy
+
+# Commands typed in the search box (Enter when nothing matches, or Ctrl+Enter)
+case "$sel" in
+    /clear)
+        cliphist wipe
+        rm -f "$thumbs"/*
+        notify-send -a Clipboard "Clipboard cleared" "History and image previews deleted"
+        exit 0 ;;
+esac
+
+# Only real history entries ("<id>\t…") get copied; other typed text is ignored
+[[ $sel =~ ^[0-9]+$'\t' ]] && printf '%s\n' "$sel" | cliphist decode | wl-copy
