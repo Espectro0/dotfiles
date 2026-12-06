@@ -15,9 +15,9 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 |---|---|
 | ![Ghostty and Dolphin](screenshots/2-terminal-dolphin.png) | ![Clipboard picker](screenshots/3-clipboard.png) |
 
-| Login (SDDM) |
-|---|
-| ![SDDM](screenshots/4-sddm.png) |
+| Login (SDDM) | fastfetch |
+|---|---|
+| ![SDDM](screenshots/4-sddm.png) | ![fastfetch](screenshots/5-fastfetch.png) |
 
 ## Components
 
@@ -31,6 +31,7 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 | System monitor | glances in a floating, blurred Ghostty window (incl. NVIDIA GPU) | `.config/glances/` |
 | Screen recorder | wf-recorder (full screen or region, optional system audio) | `.config/waybar/scripts/record.sh` |
 | Terminal | Ghostty (slightly translucent, blurred by Hyprland) | `.config/ghostty/` |
+| System info | fastfetch with a custom PNG logo (kitty graphics protocol, works in Ghostty) and grouped, icon-keyed modules; runs on every new interactive shell (skipped inside nvim / Claude Code / subshells) | `.config/fastfetch/`, `.zshrc` |
 | Notifications | mako | `.config/mako/config` |
 | Wallpaper | hyprpaper | `.config/hypr/hyprpaper.conf` |
 | Lock / idle | hyprlock + hypridle (dim → lock → screen off → suspend) | `.config/hypr/hyprlock.conf`, `hypridle.conf` |

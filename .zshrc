@@ -116,3 +116,9 @@ export EDITOR=nvim
 export VISUAL=nvim
 alias vim=nvim
 
+# fastfetch al abrir la terminal (solo shells interactivas de primer nivel,
+# no dentro de nvim, Claude Code ni subshells)
+if [[ -o interactive && $SHLVL -le 2 && -z $NVIM && -z $CLAUDECODE ]] && command -v fastfetch >/dev/null; then
+  fastfetch
+fi
+

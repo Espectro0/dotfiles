@@ -443,7 +443,9 @@ hl.layer_rule({
 	name = "blur-desktop-widgets",
 	match = { namespace = "^desktop-widgets$" },
 	blur = true,
-	ignore_alpha = 0.2,
+	-- must stay below the card background alpha (0.2 in quickshell/shell.qml),
+	-- otherwise only the opaque text pixels get blurred (halos around text)
+	ignore_alpha = 0.1,
 })
 
 -- Layer rules also return a handle.
