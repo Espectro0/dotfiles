@@ -19,14 +19,24 @@ up=$(uptime -p | sed 's/^up //')
 bar() { awk -v p="$1" 'BEGIN{n=int(p*16/100); for(i=0;i<16;i++) s=s (i<n?"█":"░"); print s}'; }
 memp=$(free | awk '/Mem:/{printf "%d", $3*100/$2}')
 diskp=$(df / | awk 'NR==2{gsub("%","",$5); print $5}')
+# Modo térmico y ventiladores (~/.local/bin/modo --raw: "modo perfil rpm_cpu rpm_gpu")
+read -r modo perfil fcpu fgpu < <("$HOME/.local/bin/modo" --raw 2>/dev/null || echo "? ? ? ?")
+modo_name() { case $1 in ahorro) echo "Power saver" ;; normal) echo "Balanced" ;; turbo) echo "Turbo" ;; *) echo "Custom" ;; esac; }
 
 mesg="<b>$(esc "$cpu_model")</b>
 $(h 'CPU ')  <span color='#cba6f7'>$(bar $cpu)</span> $cpu% · $freq
 $(h 'RAM ')  <span color='#89b4fa'>$(bar $memp)</span> $mem
 $(h 'SSD ')  <span color='#a6e3a1'>$(bar $diskp)</span> $disk
 $(h "Temp")  CPU $(temp coretemp) · SSD $(temp nvme) · Board $(temp acpitz)
+$(h 'Fans')  <b>$(modo_name "$modo")</b> ($perfil) · CPU $fcpu RPM · GPU $fgpu RPM
 $(h 'Swap')  $swap    $(h 'Load') $load
 $(h 'Uptime')  $up"
+
+for m in ahorro normal turbo; do
+    case $m in ahorro) i=󰌪; d="quiet · CPU saves power" ;; normal) i=󰾅; d="balanced" ;; turbo) i=󰓅; d="balanced-performance · CPU at full speed" ;; esac
+    [ "$m" = "$modo" ] && s="Active · $d" || s="Click to activate · $d"
+    row "$i" "$(modo_name "$m") mode" "$s" "modo:$m"
+done
 
 while read -r pid pcpu pmem comm; do
     row "󰘚" "$comm" "CPU $pcpu% · RAM $pmem% · PID $pid" ""
@@ -34,4 +44,5 @@ done < <(ps -eo pid=,pcpu=,pmem=,comm= --sort=-pcpu | head -5)
 row "󰄪" "Open system monitor" "glances · CPU, RAM, disks, network, GPU" "glances"
 
 act=$(pick "System" "$mesg") || exit 0
+case "$act" in modo:*) exec "$HOME/.local/bin/modo" "${act#modo:}" ;; esac
 [ "$act" = glances ] && setsid -f ghostty --gtk-single-instance=false --class=sys.monitor.glances -e glances >/dev/null 2>&1

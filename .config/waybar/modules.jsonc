@@ -12,7 +12,7 @@
 
     "group/stats":        { "orientation": "horizontal", "modules": ["cpu", "temperature", "memory", "disk"] },
     "group/connectivity": { "orientation": "horizontal", "modules": ["network", "bluetooth", "pulseaudio", "battery"] },
-    "group/extras":       { "orientation": "horizontal", "modules": ["custom/record", "idle_inhibitor", "power-profiles-daemon", "custom/gpu"] },
+    "group/extras":       { "orientation": "horizontal", "modules": ["custom/record", "idle_inhibitor", "custom/modo", "custom/gpu"] },
 
     "custom/arch": {
         "format": "",
@@ -151,15 +151,14 @@
         "tooltip-format-activated": "Caffeine: ON (no idle/lock/suspend)",
         "tooltip-format-deactivated": "Caffeine: OFF"
     },
-    "power-profiles-daemon": {
-        "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\n(click to switch)",
-        "format-icons": {
-            "default": "󰾅",
-            "performance": "󰓅",
-            "balanced": "󰾅",
-            "power-saver": "󰌪"
-        }
+    // Modo térmico (ahorro/normal/turbo) + RPM CPU·GPU. Clic: rota de modo. Textos en inglés.
+    // `modo` cambia y manda la señal 9 para refrescar al instante.
+    "custom/modo": {
+        "exec": "~/.local/bin/modo --json",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 9,
+        "on-click": "~/.local/bin/modo siguiente"
     },
     "custom/gpu": {
         "exec": "~/.config/waybar/scripts/gpu.sh",

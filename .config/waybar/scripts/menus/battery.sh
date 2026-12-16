@@ -18,12 +18,13 @@ $(h 'Status')  $est${tte:+ · $tte}
 $(h 'Power')   ${rate:-—}
 $(h 'Health')  ${health:-—}${cycles:+ · $cycles cycles}"
 
-cur=$(powerprofilesctl get)
-for p in performance balanced power-saver; do
-    case $p in performance) i=󰓅; n="Performance" ;; balanced) i=󰾅; n="Balanced" ;; power-saver) i=󰌪; n="Power saver" ;; esac
-    [ "$p" = "$cur" ] && s="Active" || s="Click to activate"
-    row "$i" "$n" "$s" "$p"
+# Modo térmico vía ~/.local/bin/modo (power-profiles-daemon está desactivado)
+read -r cur _ < <("$HOME/.local/bin/modo" --raw 2>/dev/null)
+for m in turbo normal ahorro; do
+    case $m in turbo) i=󰓅; n="Turbo" ;; normal) i=󰾅; n="Balanced" ;; ahorro) i=󰌪; n="Power saver" ;; esac
+    [ "$m" = "$cur" ] && s="Active" || s="Click to activate"
+    row "$i" "$n" "$s" "$m"
 done
 
 act=$(pick "Battery" "$mesg") || exit 0
-[ -n "$act" ] && powerprofilesctl set "$act"
+[ -n "$act" ] && "$HOME/.local/bin/modo" "$act"

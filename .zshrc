@@ -122,3 +122,4 @@ if [[ -o interactive && $SHLVL -le 2 && -z $NVIM && -z $CLAUDECODE ]] && command
   fastfetch
 fi
 
+# Modo térmico: ver/cambiar con `modo [ahorro|normal|turbo]` (~/.local/bin/modo)

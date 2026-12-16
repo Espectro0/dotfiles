@@ -59,7 +59,7 @@ tooltip {
 /* Modules inside pills */
 #cpu, #temperature, #memory, #disk,
 #network, #bluetooth, #pulseaudio, #battery,
-#custom-record, #idle_inhibitor, #power-profiles-daemon, #custom-gpu {
+#custom-record, #idle_inhibitor, #custom-modo, #custom-gpu {
     padding: 0 8px;
     margin: 3px 0;
     border-radius: 7px;
@@ -67,7 +67,7 @@ tooltip {
 }
 #cpu:hover, #temperature:hover, #memory:hover, #disk:hover,
 #network:hover, #bluetooth:hover, #pulseaudio:hover, #battery:hover,
-#custom-record:hover, #idle_inhibitor:hover, #power-profiles-daemon:hover, #custom-gpu:hover {
+#custom-record:hover, #idle_inhibitor:hover, #custom-modo:hover, #custom-gpu:hover {
     background: alpha(@text, 0.08);
 }
 /* Single-module pills keep their own background on hover/click (just a bit lighter) */
@@ -125,8 +125,8 @@ calendar:selected { background: @mauve; color: @crust; border-radius: 5px; }
 #custom-record.recording { background: alpha(@red, 0.85); color: @crust; font-weight: bold; }
 
 #idle_inhibitor.activated { color: @peach; }
-#power-profiles-daemon.performance { color: @peach; }
-#power-profiles-daemon.power-saver { color: @green; }
+#custom-modo.turbo  { color: @peach; }
+#custom-modo.ahorro { color: @green; }
 
 #custom-gpu.off { color: @overlay0; }
 #custom-gpu.on  { color: @green; }
