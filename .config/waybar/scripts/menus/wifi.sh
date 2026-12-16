@@ -67,7 +67,28 @@ esac
 
 wifi_on=$(nmcli radio wifi)
 cur=$(nmcli -t -f ACTIVE,SIGNAL,FREQ,RATE,SSID dev wifi 2>/dev/null | grep '^yes:' | head -1)
-if [ -n "$cur" ]; then
+eth=$(nmcli -t -f DEVICE,TYPE,STATE dev | awk -F: '$2=="ethernet" && $3=="connected"{print $1; exit}')
+defdev=$(ip route show default | awk '{for(i=1;i<NF;i++) if($i=="dev"){print $(i+1); exit}}')
+if [ -n "$eth" ] && { [ -z "$cur" ] || [ "$defdev" = "$eth" ]; }; then
+    ifc=$eth
+    lip=$(ip -4 -o addr show "$ifc" | awk '{print $4}' | head -1)
+    gw=$(ip route show default dev "$ifc" | awk '{print $3; exit}')
+    dns=$(nmcli -t -f IP4.DNS dev show "$ifc" | cut -d: -f2 | paste -sd' ')
+    spd=$(cat "/sys/class/net/$ifc/speed" 2>/dev/null); [ "${spd:-0}" -gt 0 ] 2>/dev/null && spd="$spd Mbps" || spd="—"
+    last=$(tail -n1 "$DATA/speedtest.csv" 2>/dev/null)
+    if [ -n "$last" ]; then IFS=, read -r lts _ lping ldown lup <<<"$last"
+        lastt="↓ $ldown ↑ $lup Mbps · $lping ms <span alpha='55%'>· $(date -d "@$lts" '+%H:%M')</span>"
+    else lastt="—"; fi
+    mesg="<b>Ethernet</b>  <span alpha='60%'>$ifc · link $spd</span>
+$(h 'Local IP')   $lip
+$(h 'Public IP')  $(public_ip)
+$(h 'Gateway')    $gw
+$(h 'DNS')        $dns
+$(h 'Speed test') $lastt"
+    row "󰓅" "Run speed test" "Download, upload and ping (~30 s)" "speedtest"
+    row "󰄨" "History" "Speed tests and signal, last 24 h" "history"
+    row "󰈂" "Disconnect" "$ifc" "disconnect"
+elif [ -n "$cur" ]; then
     IFS=: read -r _ signal freq rate ssid <<<"$cur"
     ssid=${ssid//\\:/:}
     band="2.4 GHz"; [ "${freq%% *}" -ge 5000 ] 2>/dev/null && band="5 GHz"; [ "${freq%% *}" -ge 5925 ] 2>/dev/null && band="6 GHz"

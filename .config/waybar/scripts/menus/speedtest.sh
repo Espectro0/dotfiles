@@ -17,6 +17,11 @@ up=$(for i in 1 2 3 4; do curl -s -o /dev/null -m 12 -w '%{speed_upload}\n' --da
 up=$(awk '{s+=$1} END{print s+0}' <<<"$up"); rm -f "$XDG_RUNTIME_DIR/speedtest.bin"
 mbps() { awk -v b="${1:-0}" 'BEGIN{printf "%.1f", b*8/1000000}'; }
 d=$(mbps "$down"); u=$(mbps "$up"); ping=${ping:-0}
-ssid=$(nmcli -t -f ACTIVE,SSID dev wifi | awk -F: '$1=="yes"{sub(/^yes:/,""); print; exit}')
+defdev=$(ip route show default | awk '{for(i=1;i<NF;i++) if($i=="dev"){print $(i+1); exit}}')
+if [ "$(nmcli -t -f DEVICE,TYPE dev | awk -F: -v d="$defdev" '$1==d{print $2}')" = ethernet ]; then
+    ssid=Ethernet
+else
+    ssid=$(nmcli -t -f ACTIVE,SSID dev wifi | awk -F: '$1=="yes"{sub(/^yes:/,""); print; exit}')
+fi
 echo "$(date +%s),${ssid//,/ },$ping,$d,$u" >> "$DATA/speedtest.csv"
 notify "Speed test · ${ssid:-network}" "↓ $d Mbps   ↑ $u Mbps   ·   $ping ms"
