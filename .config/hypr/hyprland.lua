@@ -338,6 +338,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session")) -- lock (hypridle runs hyprlock)
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss -a")) -- dismiss all notifications
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh")) -- clipboard history
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle")) -- selector de fondos
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave-origin")) -- navegator
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")) -- region screenshot to clipboard
 
