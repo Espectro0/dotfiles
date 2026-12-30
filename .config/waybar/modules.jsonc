@@ -81,10 +81,7 @@
 
     "clock": {
         "format": "{:%H:%M · %a %d %b}",
-        "tooltip-format": "{:%A, %B %d %Y}",
-        "menu": "on-click",
-        "menu-file": "~/.config/waybar/menus/calendar.xml",
-        "menu-actions": {}
+        "tooltip-format": "{:%A, %B %d %Y}"
     },
 
     // --- Conectividad ---
