@@ -1,5 +1,5 @@
 // Desktop widgets — drawn on the "bottom" layer: above the wallpaper, below windows.
-// Click-through (no input). Layout: clock top-center, weather top-left,
+// Click-through (no input). Layout: weather top-left,
 // calendar top-right, GitHub bottom-left. Data: scripts/*.py
 import Quickshell
 import Quickshell.Wayland
@@ -7,9 +7,13 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
+import "wallpaper"
 
 ShellRoot {
     id: root
+
+    Wallpaper { id: wallpaper }
+    Picker { wallpaper: wallpaper }
 
     // ---- Look ----
     readonly property color fg: "#f2f2f2"
@@ -96,39 +100,9 @@ ShellRoot {
             color: "transparent"
             mask: Region {}          // click-through
 
-            Backdrop { target: clockBox }
             Backdrop { target: weatherBox }
             Backdrop { target: cal }
             Backdrop { target: ghBox }
-
-            // ================= Clock (top center) =================
-            Shadowed {
-                id: clockBox
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: root.barGap + 24
-                width: clockCol.implicitWidth; height: clockCol.implicitHeight
-
-                ColumnLayout {
-                    id: clockCol
-                    spacing: -14
-                    Text {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: Qt.formatDateTime(clock.date, "dddd d MMMM")
-                        color: root.fg
-                        font.family: root.sans
-                        font.pixelSize: 24
-                        font.weight: Font.Medium
-                    }
-                    Text {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: Qt.formatDateTime(clock.date, "HH:mm")
-                        color: root.fg
-                        font.family: root.sans
-                        font.pixelSize: 124
-                        font.weight: Font.Bold
-                    }
-                }
-            }
 
             // ================= Weather (top left) =================
             Shadowed {
