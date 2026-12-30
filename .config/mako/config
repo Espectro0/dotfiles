@@ -29,3 +29,10 @@ default-timeout=0
 
 [app-name=Recorder]
 border-color=#f38ba8
+
+# No molestar (Super+Shift+N); el indicador de volumen/brillo se sigue viendo
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb app-name=osd]
+invisible=0

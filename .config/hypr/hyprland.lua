@@ -320,27 +320,30 @@ hl.device({
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+local function atajo(accion)
+	return hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/atajo.sh " .. accion)
+end
+
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal), { description = "Terminal" })
+local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Cerrar ventana" })
 -- closeWindowBind:set_enabled(false)
 hl.bind(
 	mainMod .. " + M",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
-)
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Cerrar sesión" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Archivos" })
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Flotar ventana" })
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu)) -- hyprlauncher (anterior)
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("pkill -x rofi || rofi -show drun -theme " .. os.getenv("HOME") .. "/.config/rofi/launcher.rasi"))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/waybar/scripts/record.sh toggle")) -- grabar pantalla
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session")) -- lock (hypridle runs hyprlock)
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss -a")) -- dismiss all notifications
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh")) -- clipboard history
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle")) -- selector de fondos
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave-origin")) -- navegator
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")) -- region screenshot to clipboard
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/waybar/scripts/record.sh toggle"), { description = "Grabar pantalla" }) -- grabar pantalla
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudo mosaico" })
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Cambiar división" }) -- dwindle only
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Bloquear" }) -- lock (hypridle runs hyprlock)
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss -a"), { description = "Borrar notificaciones" }) -- dismiss all notifications
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clipboard.sh"), { description = "Historial del portapapeles" }) -- clipboard history
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), { description = "Fondos de pantalla" }) -- selector de fondos
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave-origin"), { description = "Navegador" }) -- navegator
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"), { description = "Capturar una zona" }) -- region screenshot to clipboard
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -357,8 +360,8 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"), { description = "Workspace especial" })
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Enviar al especial" })
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -368,35 +371,54 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Laptop multimedia keys for volume and LCD brightness
-hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+-- Laptop multimedia keys for volume and LCD brightness (con indicador en pantalla)
+hl.bind("XF86AudioRaiseVolume", atajo("vol-up"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", atajo("vol-down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", atajo("vol-mute"), { locked = true })
+hl.bind("XF86AudioMicMute", atajo("mic-mute"), { locked = true })
+hl.bind("XF86MonBrightnessUp", atajo("bri-up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", atajo("bri-down"), { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- Atajos añadidos
+local function desc(keys, dispatcher, text, extra)
+	local opts = extra or {}
+	opts.description = text
+	hl.bind(keys, dispatcher, opts)
+end
+
+desc(mainMod .. " + F", hl.dsp.window.fullscreen(), "Pantalla completa")
+for _, d in ipairs({ { "left", -40, 0 }, { "right", 40, 0 }, { "up", 0, -40 }, { "down", 0, 40 } }) do
+	desc(mainMod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[1] }), "Mover ventana: " .. d[1])
+	desc(mainMod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }), "Redimensionar: " .. d[1], { repeating = true })
+end
+desc(mainMod .. " + Tab", hl.dsp.focus({ workspace = "previous" }), "Workspace anterior")
+desc(mainMod .. " + G", hl.dsp.group.toggle(), "Agrupar en pestañas")
+desc(mainMod .. " + CTRL + Tab", hl.dsp.group.next(), "Siguiente pestaña del grupo")
+
+-- Alt+Tab (quickshell/switcher). Al soltar Alt se enfoca la ventana elegida.
+desc("ALT + Tab", hl.dsp.global("quickshell:switcher-next"), "Cambiar de ventana", { repeating = true })
+desc("ALT + SHIFT + Tab", hl.dsp.global("quickshell:switcher-prev"), "Ventana anterior", { repeating = true })
+for _, k in ipairs({ "ALT + Alt_L", "ALT + SHIFT + Alt_L" }) do
+	hl.bind(k, hl.dsp.global("quickshell:switcher-commit"), { release = true, transparent = true, non_consuming = true })
+end
+
+desc("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output -m active --clipboard-only"), "Capturar pantalla completa")
+desc(mainMod .. " + SHIFT + Print", atajo("captura-editar"), "Capturar y editar")
+desc(mainMod .. " + SHIFT + C", atajo("color"), "Cuentagotas de color")
+desc(mainMod .. " + SHIFT + T", atajo("ocr"), "Copiar texto de la pantalla (OCR)")
+desc(mainMod .. " + period", atajo("emoji"), "Emojis")
+desc(mainMod .. " + Escape", hl.dsp.exec_cmd("env LOC=north " .. os.getenv("HOME") .. "/.config/waybar/scripts/menus/power.sh"), "Menú de apagado")
+desc(mainMod .. " + SHIFT + N", atajo("no-molestar"), "No molestar")
+desc(mainMod .. " + SHIFT + L", atajo("luz-nocturna"), "Luz nocturna")
+desc(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("pkill -USR1 -x waybar"), "Ocultar o mostrar la barra")
+desc(mainMod .. " + H", atajo("chuleta"), "Chuleta de atajos")
+desc("XF86Launch1", atajo("modo"), "Cambiar modo térmico (tecla NitroSense)")
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
