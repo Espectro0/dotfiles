@@ -9,7 +9,11 @@ Minimal, keyboard-driven, hybrid-graphics aware (Intel iGPU + NVIDIA RTX 3050 la
 
 <sub>Launcher, bar panels (system, media, Wi-Fi, Bluetooth, audio, battery, GPU, recorder, power), Quickshell desktop widgets and glances.</sub>
 
-https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
+
+
+https://github.com/user-attachments/assets/f8549729-3b36-4433-8c87-206d1d8410cf
+
+
 
 | Terminal + file manager | Clipboard history with image previews |
 |---|---|
