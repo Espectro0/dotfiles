@@ -25,6 +25,17 @@ def steam_running():
     return subprocess.run(["pgrep", "-f", "Steam/steamrt64/steam"],
                           capture_output=True).returncode == 0
 
+def main_window_exists():
+    # The login window also closes (right after login) with class "steam" and
+    # title "Steam"; if another such window is open, Steam was not closed.
+    try:
+        out = subprocess.run(["hyprctl", "clients", "-j"],
+                             capture_output=True, text=True).stdout
+        return any(c["class"] == "steam" and c["title"] == "Steam"
+                   for c in json.loads(out))
+    except Exception:
+        return True  # when unsure, don't kill Steam
+
 s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 s.connect(sock_path)
 buf = b""
@@ -46,8 +57,9 @@ while True:
         elif ev == "closewindow":
             cls, title = windows.pop(payload, ("", ""))
             if cls == "steam" and title == "Steam":
-                time.sleep(1)
-                if steam_running() and not game_running():
+                time.sleep(4)
+                if (steam_running() and not game_running()
+                        and not main_window_exists()):
                     subprocess.Popen(["steam", "-shutdown"],
                                      stdout=subprocess.DEVNULL,
                                      stderr=subprocess.DEVNULL)
