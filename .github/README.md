@@ -15,6 +15,10 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 |---|---|
 | ![Ghostty and Dolphin](screenshots/2-terminal-dolphin.png) | ![Clipboard picker](screenshots/3-clipboard.png) |
 
+| Wallpaper picker (`SUPER + W`) | Neovim (NvChad) |
+|---|---|
+| ![Wallpaper picker](screenshots/6-wallpaper-picker.png) | ![Neovim](screenshots/7-neovim.png) |
+
 | Login (SDDM) | fastfetch |
 |---|---|
 | ![SDDM](screenshots/4-sddm.png) | ![fastfetch](screenshots/5-fastfetch.png) |
@@ -27,13 +31,15 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 | Bar | Waybar in "pills": workspaces · CPU/temp/RAM/SSD · now playing + clock · wifi/bluetooth/audio/battery · recorder/caffeine/power profile/NVIDIA · power. Every module opens a rofi panel (see below) | `.config/waybar/` |
 | Panels | rofi, frosted Catppuccin panels driven by shell scripts | `.config/rofi/panel.rasi`, `.config/waybar/scripts/menus/` |
 | Launcher | rofi (image on the left, search + apps on the right) | `.config/rofi/launcher.rasi` |
-| Desktop widgets | [Quickshell](https://quickshell.org): big clock, weather, month calendar, GitHub activity (frosted cards on the wallpaper layer) | `.config/quickshell/` |
+| Desktop widgets | [Quickshell](https://quickshell.org): weather, month calendar, GitHub activity (frosted cards on the wallpaper layer) | `.config/quickshell/` |
 | System monitor | glances in a floating, blurred Ghostty window (incl. NVIDIA GPU) | `.config/glances/` |
 | Screen recorder | wf-recorder (full screen or region, optional system audio) | `.config/waybar/scripts/record.sh` |
 | Terminal | Ghostty (slightly translucent, blurred by Hyprland) | `.config/ghostty/` |
 | System info | fastfetch with a custom PNG logo (kitty graphics protocol, works in Ghostty) and grouped, icon-keyed modules; runs on every new interactive shell (skipped inside nvim / Claude Code / subshells) | `.config/fastfetch/`, `.zshrc` |
 | Notifications | mako | `.config/mako/config` |
-| Wallpaper | hyprpaper | `.config/hypr/hyprpaper.conf` |
+| Wallpaper | Quickshell: images and videos, picked from a bottom carousel | `.config/quickshell/wallpaper/`, `scripts/wallpapers.py` |
+| Editor | Neovim on [NvChad](https://nvchad.com): oil, flash, surround, rendered Markdown, notebooks (ipynb) | `.config/nvim/` |
+| Cloud drives | rclone mounts in `~/mnt/`, as systemd user units | `.config/systemd/user/rclone-mount@.service` |
 | Lock / idle | hyprlock + hypridle (dim → lock → screen off → suspend) | `.config/hypr/hyprlock.conf`, `hypridle.conf` |
 | Clipboard | cliphist + rofi picker with thumbnails | `.config/hypr/scripts/clipboard.sh`, `.config/rofi/` |
 | Screenshots | hyprshot | — |
@@ -56,6 +62,7 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 | `SUPER + C` | Close window |
 | `SUPER + V` | Toggle floating |
 | `SUPER + SHIFT + V` | Clipboard history |
+| `SUPER + W` | Wallpaper picker (←/→, Enter to apply, Esc to close) |
 | `Print` | Region screenshot → clipboard |
 | `SUPER + L` | Lock screen |
 | `SUPER + N` | Dismiss all notifications |
@@ -85,7 +92,7 @@ The speed test uses Cloudflare's endpoints with `curl` (no extra packages).
 ## Desktop widgets (Quickshell)
 
 `.config/quickshell/shell.qml`, started by the user service `desktop-widgets.service`.
-Clock top-center, weather top-left, calendar top-right, GitHub bottom-left; on every monitor,
+Weather top-left, calendar top-right, GitHub bottom-left; on every monitor,
 below windows and click-through. Hyprland blurs the cards (layer rule `desktop-widgets`).
 
 Setup on a new machine:
@@ -99,7 +106,7 @@ Setup on a new machine:
 ## Hybrid graphics notes
 
 - Hyprland renders on the Intel iGPU; the external HDMI port is wired to the NVIDIA GPU.
-- Small always-running helpers (hyprpaper, hypridle, polkit agent, launcher) are forced onto Mesa's EGL
+- Small always-running helpers (desktop widgets and wallpaper, hypridle, polkit agent, launcher) are forced onto Mesa's EGL
   (`__EGL_VENDOR_LIBRARY_FILENAMES=…/50_mesa.json`) so they never load or wake the NVIDIA driver.
 - NVIDIA runtime power management (RTD3) is enabled via `modprobe.d` + `udev` rules (see `.config/system/etc/`).
   It works on `linux-lts`; the Waybar GPU module shows whether the dGPU is sleeping and who is using it.
@@ -108,9 +115,13 @@ Setup on a new machine:
 
 ## Wallpaper
 
-The wallpaper is **not included** (it isn't mine to redistribute).
-Put your own image at `~/Pictures/wallpapers/` and update the path in
-`hyprpaper.conf`, `hyprlock.conf`, and the SDDM theme's `theme.conf.user` (`backgrounds/wall.jpg`).
+Wallpapers are **not included** (they aren't mine to redistribute).
+Put images or videos (e.g. `.jpg`, `.png`, `.mp4`) in `~/Pictures/wallpapers/` and press `SUPER + W`.
+
+- The choice also updates the lock screen (`~/.cache/wallpaper-picker/lock.png`), so pick one right after installing.
+- Videos pause on battery and behind fullscreen windows.
+- Needs `ffmpeg` and `qt6-multimedia`.
+- The SDDM background is set apart, in the theme's `theme.conf.user` (`backgrounds/wall.jpg`).
 
 The launcher's side image is a square crop of the wallpaper kept in `~/.cache/rofi/launcher.jpg`:
 
@@ -143,8 +154,9 @@ dot checkout              # if it complains about existing files, move them away
 dot config status.showUntrackedFiles no
 sudo pacman -S --needed - < ~/.config/system/pkglist-repo.txt
 yay -S --needed - < ~/.config/system/pkglist-aur.txt
+sudo pacman -S --needed ffmpeg qt6-multimedia           # wallpaper picker
 systemctl --user daemon-reload
-systemctl --user enable --now waybar desktop-widgets   # bar + desktop widgets
+systemctl --user enable --now waybar desktop-widgets   # bar + widgets and wallpaper
 gh auth login                                          # for the GitHub widget
 ```
 
