@@ -30,6 +30,7 @@ hyprland
 hyprlauncher
 hyprlock
 hyprpaper
+hyprpicker
 hyprpolkitagent
 hyprshot
 hyprsunset
@@ -75,6 +76,8 @@ qt6-wayland
 qt6ct
 quickshell
 rofi
+rofimoji
+satty
 sddm
 slurp
 smartmontools
@@ -83,6 +86,9 @@ spotify-launcher
 steam
 sudo
 system-config-printer
+tesseract
+tesseract-data-eng
+tesseract-data-spa
 timeshift
 tree
 tree-sitter-cli
@@ -100,6 +106,7 @@ vulkan-intel
 vulkan-radeon
 vulkan-tools
 waybar
+wev
 wf-recorder
 wget
 wireplumber
