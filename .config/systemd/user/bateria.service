@@ -1,0 +1,6 @@
+[Unit]
+Description=Aviso de batería baja
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/bateria.sh
