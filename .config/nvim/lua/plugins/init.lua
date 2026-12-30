@@ -101,10 +101,10 @@ return {
   -- ── Archivos ─────────────────────────────────────────
   {
     "stevearc/oil.nvim",
-    cmd = "Oil",
+    lazy = false, -- para que "nvim carpeta/" abra oil
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
-      default_file_explorer = false, -- nvim-tree sigue siendo el árbol lateral
+      default_file_explorer = true, -- oil abre carpetas; nvim-tree queda con <C-n>
       view_options = { show_hidden = true },
       keymaps = { ["q"] = "actions.close" },
     },
