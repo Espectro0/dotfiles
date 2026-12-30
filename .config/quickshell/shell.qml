@@ -8,12 +8,14 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import "wallpaper"
+import "switcher"
 
 ShellRoot {
     id: root
 
     Wallpaper { id: wallpaper }
     Picker { wallpaper: wallpaper }
+    Switcher {}
 
     // ---- Look ----
     readonly property color fg: "#f2f2f2"
