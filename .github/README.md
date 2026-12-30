@@ -19,6 +19,14 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 |---|---|
 | ![Wallpaper picker](screenshots/6-wallpaper-picker.png) | ![Neovim](screenshots/7-neovim.png) |
 
+| Window switcher (`ALT + Tab`) | Keybind cheatsheet (`SUPER + H`) |
+|---|---|
+| ![Alt+Tab switcher with live thumbnails](screenshots/8-alt-tab.png) | ![Keybind cheatsheet](screenshots/9-keybinds.png) |
+
+| Emoji picker (`SUPER + .`) | |
+|---|---|
+| ![Emoji picker](screenshots/10-emoji.png) | |
+
 | Login (SDDM) | fastfetch |
 |---|---|
 | ![SDDM](screenshots/4-sddm.png) | ![fastfetch](screenshots/5-fastfetch.png) |
@@ -42,7 +50,10 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 | Cloud drives | rclone mounts in `~/mnt/`, as systemd user units | `.config/systemd/user/rclone-mount@.service` |
 | Lock / idle | hyprlock + hypridle (dim → lock → screen off → suspend) | `.config/hypr/hyprlock.conf`, `hypridle.conf` |
 | Clipboard | cliphist + rofi picker with thumbnails | `.config/hypr/scripts/clipboard.sh`, `.config/rofi/` |
-| Screenshots | hyprshot | — |
+| Window switcher | Quickshell: live thumbnails of every window, most recent first | `.config/quickshell/switcher/` |
+| Screenshots | hyprshot, satty (annotate), hyprpicker (colors), tesseract (OCR) | `.config/hypr/scripts/atajo.sh` |
+| Emoji | rofimoji | `.config/hypr/scripts/atajo.sh` |
+| Battery warnings | systemd user timer, notifies at 20 % and 10 % | `.config/hypr/scripts/bateria.sh`, `.config/systemd/user/bateria.*` |
 | GTK apps | adw-gtk3-dark + Catppuccin color overrides | `.config/gtk-3.0/`, `.config/gtk-4.0/` |
 | Qt / KDE apps | qt6ct (Fusion) + Catppuccin KDE color scheme, Breeze Dark icons | `.config/qt6ct/`, `.config/kdeglobals`, `.local/share/color-schemes/` |
 | Login | SDDM, [catppuccin/sddm](https://github.com/catppuccin/sddm) modified with a frosted-glass look | `.config/system/usr/share/sddm/themes/` |
@@ -69,6 +80,25 @@ https://github.com/user-attachments/assets/1d8d8645-ce24-4ece-b9f4-94d37aaf78b6
 | `SUPER + S` | Scratchpad workspace |
 | `SUPER + 1…0` / `SUPER + SHIFT + 1…0` | Go to / move window to workspace |
 | `SUPER + M` | Exit Hyprland |
+| `ALT + Tab` / `ALT + SHIFT + Tab` | Window switcher (release `ALT` to focus, `Esc` to cancel) |
+| `SUPER + F` | Fullscreen |
+| `SUPER + SHIFT + arrows` | Move window |
+| `SUPER + CTRL + arrows` | Resize window |
+| `SUPER + Tab` | Previous workspace |
+| `SUPER + G` / `SUPER + CTRL + Tab` | Group windows as tabs / next tab |
+| `SHIFT + Print` | Full screen screenshot → clipboard |
+| `SUPER + SHIFT + Print` | Region screenshot → satty editor |
+| `SUPER + SHIFT + C` | Color picker |
+| `SUPER + SHIFT + T` | Copy text from a region (OCR, Spanish + English) |
+| `SUPER + .` | Emoji picker |
+| `SUPER + Escape` | Power menu |
+| `SUPER + SHIFT + N` | Do not disturb |
+| `SUPER + SHIFT + L` | Night light |
+| `SUPER + SHIFT + B` | Hide / show the bar |
+| `SUPER + H` | Keybind cheatsheet |
+| NitroSense key | Cycle thermal mode (needs the `modo` helper, not included) |
+
+Volume and brightness keys show an on-screen indicator through mako.
 
 ## Bar panels
 
@@ -157,6 +187,7 @@ yay -S --needed - < ~/.config/system/pkglist-aur.txt
 sudo pacman -S --needed ffmpeg qt6-multimedia           # wallpaper picker
 systemctl --user daemon-reload
 systemctl --user enable --now waybar desktop-widgets   # bar + widgets and wallpaper
+systemctl --user enable --now bateria.timer            # low battery warnings
 gh auth login                                          # for the GitHub widget
 ```
 
