@@ -1,6 +1,6 @@
 /* App launcher — imagen a la izquierda, búsqueda + lista a la derecha.
  * El blur lo pone Hyprland (layer rule "rofi" en hyprland.lua).
- * Imagen: ~/.cache/rofi/launcher.jpg (recórtala de otro wallpaper si quieres). */
+ * Imagen: el fondo actual; la genera ~/.config/quickshell/scripts/wallpapers.py. */
 
 configuration {
     modi: "drun";
@@ -39,7 +39,7 @@ imagebox {
     expand: false;
     width: 270px;
     border-radius: 12px;
-    background-image: url("~/.cache/rofi/launcher.jpg", height);
+    background-image: url("~/.cache/wallpaper-picker/launcher.png", height);
 }
 
 listbox {

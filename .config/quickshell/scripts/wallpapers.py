@@ -20,6 +20,9 @@ THUMB = "scale=480:270:force_original_aspect_ratio=increase,crop=480:270"
 # Qt rejects huge images and may lack codecs (webp), so stills are drawn from a PNG
 STILL = "scale='min(3840,iw)':'min(3840,ih)':force_original_aspect_ratio=decrease"
 
+# Image beside the rofi launcher (~/.config/rofi/launcher.rasi), center crop
+LAUNCHER = "scale=540:690:force_original_aspect_ratio=increase,crop=540:690"
+
 
 def frame(source, target, video_filter=None):
     """Write the first frame of source as a PNG. False if it cannot be decoded."""
@@ -73,6 +76,7 @@ def apply(path, state, cache):
     entry = entry and with_display(entry, cache)
     if not entry or not frame(path, cache / "lock.png"):
         raise ValueError(f"not a usable wallpaper: {path}")
+    frame(path, cache / "launcher.png", LAUNCHER)
     state.parent.mkdir(parents=True, exist_ok=True)
     partial = state.with_suffix(".tmp")
     partial.write_text(json.dumps(entry))
@@ -90,6 +94,8 @@ def current(folder, state, cache):
     if entry:
         if not (cache / "lock.png").is_file():
             frame(saved, cache / "lock.png")
+        if not (cache / "launcher.png").is_file():
+            frame(saved, cache / "launcher.png", LAUNCHER)
         return entry
     entries = scan(folder, cache)
     return apply(Path(entries[0]["path"]), state, cache) if entries else None

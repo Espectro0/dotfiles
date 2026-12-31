@@ -105,6 +105,14 @@ class DisplayTest(Base):
         entry = wallpapers.apply(self.folder / "n%d.png", self.state, self.cache)
         self.assertEqual(self.size(entry["display"]), (32, 18))
 
+    def test_launcher_image_follows_the_wallpaper(self):
+        self.ffmpeg("color=red:s=64x36", self.folder / "a.png")
+        wallpapers.apply(self.folder / "a.png", self.state, self.cache)
+        self.assertEqual(self.size(self.cache / "launcher.png"), (540, 690))
+        (self.cache / "launcher.png").unlink()
+        wallpapers.current(self.folder, self.state, self.cache)
+        self.assertTrue((self.cache / "launcher.png").is_file())
+
     def test_current_restores_missing_display(self):
         self.ffmpeg("color=red:s=64x36", self.folder / "a.png")
         Path(wallpapers.apply(self.folder / "a.png", self.state, self.cache)["display"]).unlink()
