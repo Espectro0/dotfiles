@@ -123,3 +123,6 @@ if [[ -o interactive && $SHLVL -le 2 && -z $NVIM && -z $CLAUDECODE ]] && command
 fi
 
 # Modo térmico: ver/cambiar con `modo [ahorro|normal|turbo]` (~/.local/bin/modo)
+eval "$(starship init zsh)"
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
